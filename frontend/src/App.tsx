@@ -35,10 +35,10 @@ export default function App() {
   const [step, setStep] = useState(0)
   const [d, setD] = useState<ResumeData>(() => {
     try {
-      const saved = localStorage.getItem('resume-builder-draft')
+      const saved = localStorage.getItem('resume-builder-draft-v2')
       if (saved) return { ...emptyResume, ...JSON.parse(saved) }
     } catch { /* ignore */ }
-    return sampleResume
+    return emptyResume
   })
   const [savedAt, setSavedAt] = useState('')
   const fileRef = useRef<HTMLInputElement>(null)
@@ -46,7 +46,7 @@ export default function App() {
 
   useEffect(() => {
     const t = setTimeout(() => {
-      localStorage.setItem('resume-builder-draft', JSON.stringify(d))
+      localStorage.setItem('resume-builder-draft-v2', JSON.stringify(d))
       setSavedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }))
     }, 600)
     return () => clearTimeout(t)
@@ -73,7 +73,7 @@ export default function App() {
     switch (step) {
       case 0: return (
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Full Name *" value={d.name} onChange={e => set({ name: e.target.value })} placeholder="e.g. Ameer Qasim" />
+          <Field label="Full Name *" value={d.name} onChange={e => set({ name: e.target.value })} placeholder="e.g. Your Full Name" />
           <Field label="Job Title *" value={d.title} onChange={e => set({ title: e.target.value })} placeholder="e.g. Full-Stack Web Developer" />
           <Field label="Email *" type="email" value={d.email} onChange={e => set({ email: e.target.value })} placeholder="you@email.com" />
           <Field label="Phone *" type="tel" value={d.phone} onChange={e => set({ phone: e.target.value })} placeholder="+92 300 0000000" />
@@ -260,31 +260,46 @@ export default function App() {
   }
 
   const atsPanel = (
-    <div className="rounded-3xl bg-white p-5 shadow-sm border border-slate-200">
-      <div className="flex items-center gap-4">
-        <div className="relative w-[72px] h-[72px] shrink-0">
-          <svg viewBox="0 0 72 72" className="w-full h-full -rotate-90">
-            <circle cx="36" cy="36" r="31" fill="none" stroke="#e2e8f0" strokeWidth="8" />
-            <circle cx="36" cy="36" r="31" fill="none" strokeWidth="8" strokeLinecap="round"
-              stroke={ats.score >= 80 ? '#059669' : ats.score >= 55 ? '#d97706' : '#dc2626'}
-              strokeDasharray={`${(ats.score / 100) * 195} 195`} />
-          </svg>
-          <span className="absolute inset-0 grid place-items-center font-extrabold text-lg text-slate-900">{ats.score}</span>
+    <section aria-label="ATS Score" className="no-print lg:col-span-2 rounded-[28px] bg-slate-950 text-white p-5 sm:p-7 shadow-2xl border border-violet-500/30 overflow-hidden relative">
+      <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-violet-600/30 blur-3xl pointer-events-none" />
+      <div className="relative grid gap-6 md:grid-cols-[240px_minmax(0,1fr)] items-center">
+        <div className="text-center md:text-left">
+          <p className="inline-flex items-center gap-2 rounded-full bg-violet-500/20 text-violet-200 font-bold text-[13px] px-3 py-1.5"><Gauge size={16} /> ATS SCORE</p>
+          <div className="mt-4 flex items-center justify-center md:justify-start gap-4">
+            <div className="relative w-[118px] h-[118px] shrink-0">
+              <svg viewBox="0 0 118 118" className="w-full h-full -rotate-90">
+                <circle cx="59" cy="59" r="50" fill="none" stroke="#334155" strokeWidth="11" />
+                <circle cx="59" cy="59" r="50" fill="none" strokeWidth="11" strokeLinecap="round"
+                  stroke={ats.score >= 80 ? '#34d399' : ats.score >= 55 ? '#fbbf24' : '#f87171'}
+                  strokeDasharray={`${(ats.score / 100) * 314} 314`} />
+              </svg>
+              <span className="absolute inset-0 grid place-items-center">
+                <span className="text-center leading-none"><span className="block text-4xl font-extrabold">{ats.score}</span><span className="text-[11px] text-slate-400 font-bold">/ 100</span></span>
+              </span>
+            </div>
+            <div className="text-left min-w-0">
+              <p className="text-xl font-extrabold">{ats.score >= 80 ? 'Excellent!' : ats.score >= 55 ? 'Good' : 'Improve karein'}</p>
+              <p className="text-sm text-slate-300 mt-1">{ats.score >= 80 ? 'Resume apply karne ke liye tayyar hai.' : ats.score >= 55 ? 'Thori aur behtari se score barhega.' : 'Neeche wali cheezein poori karein.'}</p>
+              <p className="text-[13px] text-violet-300 font-semibold mt-2">{ats.checks.filter(c => c.ok).length} / {ats.checks.length} checks pass</p>
+            </div>
+          </div>
+          <div className="mt-4 h-2.5 rounded-full bg-slate-800 overflow-hidden" aria-hidden="true">
+            <div className="h-full rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 transition-all" style={{ width: `${ats.score}%` }} />
+          </div>
         </div>
         <div className="min-w-0">
-          <p className="font-extrabold text-slate-900 flex items-center gap-1.5"><Gauge size={18} /> ATS Score</p>
-          <p className="text-sm text-slate-500">{ats.score >= 80 ? 'Excellent — ready to apply!' : ats.score >= 55 ? 'Good — thori aur behtari karein' : 'Neeche wali cheezein poori karein'}</p>
+          <h2 className="font-extrabold text-lg">Checklist & Tips</h2>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {ats.checks.map(c => (
+              <li key={c.label} className={`flex items-start gap-2 rounded-xl px-3 py-2 text-[13.5px] ${c.ok ? 'bg-white/5 text-slate-300' : 'bg-red-500/10 text-red-100 font-medium'}`}>
+                {c.ok ? <CheckCircle2 size={16} className="text-emerald-400 shrink-0 mt-0.5" /> : <XCircle size={16} className="text-red-400 shrink-0 mt-0.5" />}
+                <span>{c.ok ? c.label : c.tip}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-      <ul className="mt-4 grid gap-1.5">
-        {ats.checks.map(c => (
-          <li key={c.label} className="flex items-start gap-2 text-[13.5px]">
-            {c.ok ? <CheckCircle2 size={16} className="text-emerald-600 shrink-0 mt-0.5" /> : <XCircle size={16} className="text-red-500 shrink-0 mt-0.5" />}
-            <span className={c.ok ? 'text-slate-600' : 'text-slate-800 font-medium'}>{c.ok ? c.label : c.tip}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    </section>
   )
 
   const downloadBar = (
@@ -302,7 +317,7 @@ export default function App() {
 
   if (view === 'home') {
     return (
-      <div className="min-h-screen bg-[#f6f7fb] text-slate-900 overflow-x-hidden">
+      <div className="min-h-screen text-slate-900 overflow-x-hidden bg-[radial-gradient(900px_500px_at_50%_-10%,#ddd6fe_0%,#f6f7fb_55%)]">
         <header className="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex items-center justify-between gap-3">
           <p className="font-extrabold text-lg sm:text-xl flex items-center gap-2"><span className="grid place-items-center w-9 h-9 rounded-xl bg-violet-700 text-white"><FileText size={19} /></span> ResumeBuilder <span className="text-violet-700">Pro</span></p>
           <button onClick={() => setView('builder')} className="rounded-xl bg-slate-900 text-white font-semibold px-4 py-2.5 min-h-[44px]">Start Free</button>
@@ -310,8 +325,8 @@ export default function App() {
         <main className="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
           <section className="text-center pt-8 sm:pt-14 pb-10">
             <p className="inline-flex items-center gap-1.5 rounded-full bg-violet-100 text-violet-800 font-semibold text-[13px] px-3.5 py-1.5"><Sparkles size={15} /> 100% Free • No Sign-up</p>
-            <h1 className="mt-5 text-4xl sm:text-6xl font-extrabold leading-[1.08] tracking-tight">
-              Professional Resume,<br /><span className="text-violet-700">Minutes Mein Tayyar</span>
+            <h1 className="mt-5 text-[40px] sm:text-6xl font-extrabold leading-[1.05] tracking-tight">
+              Professional Resume,<br /><span className="bg-gradient-to-r from-violet-700 via-fuchsia-600 to-indigo-600 bg-clip-text text-transparent">Minutes Mein Tayyar</span>
             </h1>
             <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
               Apni detail asaan form mein bharein, live preview dekhein, ATS score check karein
@@ -319,7 +334,7 @@ export default function App() {
             </p>
             <div className="mt-7 flex flex-col sm:flex-row gap-3 justify-center px-2">
               <button onClick={() => setView('builder')} className="rounded-2xl bg-violet-700 text-white font-bold px-7 py-4 min-h-[56px] text-base shadow-xl shadow-violet-200">Resume Banana Shuru Karein</button>
-              <button onClick={() => { setD(sampleResume); setView('builder'); setTab('preview') }} className="rounded-2xl bg-white border border-slate-300 font-bold px-7 py-4 min-h-[56px] text-base">Sample Resume Dekhein</button>
+              <button onClick={() => { setD(sampleResume); setView('builder'); setTab('preview') }} className="rounded-2xl bg-white border border-slate-300 font-bold px-7 py-4 min-h-[56px] text-base">Demo Resume Dekhein</button>
             </div>
           </section>
 
@@ -339,6 +354,7 @@ export default function App() {
 
           <section className="mt-12">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-center">Live Preview — Aisa Resume Banega</h2>
+            <p className="text-center text-sm text-slate-500 mt-2">Neeche sirf demo data hai — apni detail aap khud bhareinge.</p>
             <div className="mt-6 max-w-[820px] mx-auto rounded-3xl bg-slate-200/70 p-3 sm:p-6">
               <ResumePreview d={sampleResume} />
             </div>
@@ -383,6 +399,7 @@ export default function App() {
       </header>
 
       <main className="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start">
+        {atsPanel}
         <section className={`no-print grid gap-5 min-w-0 ${tab === 'preview' ? 'hidden lg:grid' : ''}`}>
           <div className="rounded-3xl bg-white border border-slate-200 shadow-sm p-4 sm:p-6">
             <div className="flex gap-1.5 overflow-x-auto pb-2 -mx-1 px-1" role="tablist" aria-label="Resume steps">
@@ -407,7 +424,7 @@ export default function App() {
           <div className="rounded-3xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 grid gap-3">
             <p className="font-extrabold">Quick Actions</p>
             <div className="grid grid-cols-2 gap-2.5">
-              <button onClick={() => setD(sampleResume)} className="rounded-xl bg-violet-100 text-violet-800 font-semibold px-3 py-3 min-h-[48px] text-sm">Sample Data Bharein</button>
+              <button onClick={() => setD(sampleResume)} className="rounded-xl bg-violet-100 text-violet-800 font-semibold px-3 py-3 min-h-[48px] text-sm">Demo Data Bharein</button>
               <button onClick={() => { if (confirm('Saara data clear kar dun?')) setD(emptyResume) }} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-red-50 text-red-700 font-semibold px-3 py-3 min-h-[48px] text-sm"><RotateCcw size={16} /> Clear All</button>
               <button onClick={exportJson} className="rounded-xl bg-slate-100 text-slate-700 font-semibold px-3 py-3 min-h-[48px] text-sm">Backup Download</button>
               <button onClick={() => fileRef.current?.click()} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-100 text-slate-700 font-semibold px-3 py-3 min-h-[48px] text-sm"><Upload size={16} /> Backup Import</button>
@@ -419,7 +436,6 @@ export default function App() {
         </section>
 
         <section className={`grid gap-5 min-w-0 ${tab === 'edit' ? 'hidden lg:grid' : ''}`}>
-          <div className="no-print">{atsPanel}</div>
           <div className="rounded-3xl bg-slate-300/60 p-2.5 sm:p-5 print-area">
             <ResumePreview d={d} />
           </div>

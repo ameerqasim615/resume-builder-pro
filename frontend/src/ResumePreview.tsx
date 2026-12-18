@@ -79,7 +79,7 @@ export default function ResumePreview({ d }: { d: ResumeData }) {
     const body = sectionBody(key)
     if (!body) return null
     return (
-      <section key={key} className="mt-4">
+      <section key={key} className="mt-5">
         <h2 className={`text-[13px] font-extrabold uppercase tracking-widest ${minimal ? 'text-slate-800' : ''}`}
           style={minimal ? undefined : { color: accent, borderBottom: `2px solid ${accent}`, paddingBottom: 2 }}>
           {TITLES[key]}
@@ -91,7 +91,7 @@ export default function ResumePreview({ d }: { d: ResumeData }) {
 
   if (creative) {
     return (
-      <div className="resume-sheet bg-white text-slate-900 shadow-2xl w-full" style={{ fontFamily: d.font }}>
+      <div className="resume-sheet bg-white text-slate-900 shadow-2xl w-full min-h-[760px] rounded-[4px] overflow-hidden" style={{ fontFamily: d.font }}>
         <div className="p-6 sm:p-8 text-white" style={{ background: `linear-gradient(120deg, ${accent}, #0f172a)` }}>
           <h1 className="text-3xl sm:text-4xl font-extrabold break-words">{d.name || 'Your Name'}</h1>
           <p className="text-base sm:text-lg opacity-90 mt-1">{d.title || 'Your Job Title'}</p>
@@ -103,7 +103,7 @@ export default function ResumePreview({ d }: { d: ResumeData }) {
   }
   if (modern) {
     return (
-      <div className="resume-sheet bg-white text-slate-900 shadow-2xl w-full flex" style={{ fontFamily: d.font }}>
+      <div className="resume-sheet bg-white text-slate-900 shadow-2xl w-full min-h-[760px] rounded-[4px] overflow-hidden flex" style={{ fontFamily: d.font }}>
         <div className="w-2.5 shrink-0" style={{ background: accent }} />
         <div className="p-6 sm:p-8 flex-1 min-w-0">
           <h1 className="text-3xl sm:text-4xl font-extrabold break-words" style={{ color: accent }}>{d.name || 'Your Name'}</h1>
@@ -115,7 +115,7 @@ export default function ResumePreview({ d }: { d: ResumeData }) {
     )
   }
   return (
-    <div className="resume-sheet bg-white text-slate-900 shadow-2xl w-full p-6 sm:p-9" style={{ fontFamily: d.font }}>
+    <div className="resume-sheet bg-white text-slate-900 shadow-2xl w-full min-h-[760px] rounded-[4px] p-6 sm:p-10" style={{ fontFamily: d.font }}>
       <div className={minimal ? 'text-left' : 'text-center'}>
         <h1 className="text-3xl sm:text-4xl font-extrabold break-words" style={minimal ? undefined : { color: accent }}>
           {d.name || 'Your Name'}

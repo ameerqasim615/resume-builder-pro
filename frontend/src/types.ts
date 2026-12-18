@@ -21,18 +21,17 @@ export const emptyResume: ResumeData = {
 }
 export const sampleResume: ResumeData = {
   ...emptyResume,
-  name: 'Ameer Qasim', title: 'Full-Stack Web Developer',
-  email: 'ameerqasim115@gmail.com', phone: '+92 300 0000000', location: 'Pakistan',
-  website: 'ameer-qasim-portfolio.pages.dev', linkedin: 'linkedin.com/in/ameer-qasim-67b64a423', github: 'github.com/ameerqasim615',
-  summary: 'Full-stack web developer skilled in React, TypeScript, Node.js and Cloudflare. Built and deployed 15+ live full-stack applications with authentication, dashboards, databases and REST APIs. Also experienced in n8n AI automation, Meta/TikTok advertising and Canva design.',
-  experience: [{ id: uid(), role: 'Web Developer', company: 'Appverse Technologies', location: 'Pakistan', start: 'Oct 2026', end: 'Present',
-    bullets: 'Developed responsive full-stack web applications using React, TypeScript and REST APIs\nBuilt admin dashboards with CRUD, search, filtering and role-based access\nImproved page performance and mobile usability across production websites' }],
-  education: [{ id: uid(), degree: 'Intermediate', school: 'Govt. Higher Secondary School Jabbori', location: 'Pakistan', start: '2024', end: '2026', details: 'Python Programming and Web Development training (DigiSkills); Python and AI Automation (CS Technologies, Rawalpindi).' }],
+  name: 'Ali Khan', title: 'Marketing Executive',
+  email: 'ali.khan@example.com', phone: '+92 300 1234567', location: 'Lahore, Pakistan',
+  website: 'example.com', linkedin: 'linkedin.com/in/example', github: '',
+  summary: 'Marketing executive with 3+ years of experience in social media campaigns, content planning and customer engagement. Managed campaigns for 20+ clients, increased audience engagement by 35% and delivered monthly performance reports with clear, measurable results for business growth and long-term customer relationships across digital channels.',
+  experience: [{ id: uid(), role: 'Marketing Executive', company: 'ABC Company (Demo)', location: 'Lahore', start: 'Jan 2024', end: 'Present',
+    bullets: 'Managed social media campaigns for 20+ clients\nIncreased audience engagement by 35% in six months\nCreated monthly reports and improved campaign performance' }],
+  education: [{ id: uid(), degree: 'Bachelor of Business Administration', school: 'Example University', location: 'Pakistan', start: '2020', end: '2024', details: 'Focused on marketing, communication and business management.' }],
   projects: [
-    { id: uid(), name: 'FileMaster Pro', tech: 'React, TypeScript, Cloudflare', link: '', bullets: 'Built an all-in-one file tools platform with PDF, image and document utilities' },
-    { id: uid(), name: 'Keyhaven Estates', tech: 'React, Cloudflare Workers, D1', link: 'keyhaven-estates.pages.dev', bullets: 'Developed a real-estate platform with property search, favorites, inquiries and admin approval workflow' },
+    { id: uid(), name: 'Social Media Campaign (Demo)', tech: 'Meta Ads, Canva, Excel', link: '', bullets: 'Planned and launched a campaign that reached 50,000+ people' },
   ],
-  skills: 'React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Node.js, Express, PHP, Python, REST APIs, MongoDB, MySQL, Cloudflare Workers, D1, Git, GitHub, n8n, AI Automation, Meta Ads, TikTok Ads, Canva, Figma',
-  certifications: 'Python Programming — DigiSkills\nWeb Development — DigiSkills\nPython Programming and AI Automation — CS Technologies',
+  skills: 'Social Media Marketing, Content Writing, Meta Ads, Canva, Excel, Communication, Teamwork, Time Management, Market Research, Reporting',
+  certifications: 'Digital Marketing Certificate — Example Institute',
   languages: 'Urdu (Fluent), English (Intermediate)',
 }

@@ -5,9 +5,9 @@ Free professional ATS-friendly resume builder. Live: https://resume-builder-pro-
 ## Features
 - 8-step easy form: Personal, Summary, Experience, Education, Skills, Projects, Certifications/Languages, Design
 - Live preview, 4 templates (ATS Classic, Modern Navy, Creative Bold, Minimal), accent colors + custom color, 5 fonts
-- ATS score (15 checks) with live checklist and tips
+- Separate prominent ATS score card (15 checks) with big score circle, checklist and tips
 - Section reorder (up/down), add/remove jobs, education, projects
-- Sample data fill, auto-write summary, skill suggestion chips
+- Generic demo data fill (no personal information), empty form by default, auto-write summary, skill suggestion chips
 - PDF download (print-quality, selectable ATS text), Word .docx download
 - Draft auto-save in browser (localStorage), backup export/import JSON
 - Mobile-first responsive: tested 360/390/768/1280px, zero horizontal overflow; Edit/Preview tabs on mobile
