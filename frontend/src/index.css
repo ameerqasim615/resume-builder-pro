@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+html, body { overflow-x: hidden; }
+body { font-family: Inter, system-ui, sans-serif; margin: 0; }
+* { box-sizing: border-box; }
+
+@media print {
+  @page { size: A4; margin: 10mm; }
+  body { background: white !important; }
+  .no-print, header { display: none !important; }
+  main { display: block !important; padding: 0 !important; max-width: none !important; }
+  .print-area { background: white !important; padding: 0 !important; border-radius: 0 !important; }
+  .resume-sheet { box-shadow: none !important; width: 100% !important; }
+}
+@media print {
+  section { display: block !important; }
+  .no-print { display: none !important; }
+}
